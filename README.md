@@ -57,6 +57,23 @@ COUNCIL_MODELS = [
 CHAIRMAN_MODEL = "google/gemini-3-pro-preview"
 ```
 
+### 4. Use Local Models with Ollama (Optional)
+
+Any model prefixed with `ollama/` is sent to a local [Ollama](https://ollama.com/) server instead of OpenRouter. The prefix is removed before the request, so the rest of the name is the Ollama tag:
+
+```bash
+ollama pull qwen2.5:14b
+```
+
+```python
+COUNCIL_MODELS = [
+    "openai/gpt-5.1",
+    "ollama/qwen2.5:14b",
+]
+```
+
+Ollama needs no API key. It must be running on `http://localhost:11434` by default. To use another address, set `OLLAMA_BASE_URL` in `.env`. You can mix Ollama and OpenRouter models in one council. Local models run one request at a time unless `OLLAMA_NUM_PARALLEL` is set, so a council of several local models can be slow.
+
 ## Running the Application
 
 **Option 1: Use the start script**
